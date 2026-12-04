@@ -2,218 +2,46 @@ import { StyleSheet, Platform } from "react-native";
 import { Colors } from "@/constants/Colors";
 
 const globalStyle = StyleSheet.create({
-  formControl: {
-    marginHorizontal: 0,
-    marginVertical: 1,
-  },
-  label: {
-    fontWeight: "bold",
-    marginBottom: 0.5,
-  },
-  input: {
-    width: "100%",
-    borderWidth: 1,
-    borderColor: "#cccccc",
-    backgroundColor: "#f8f8f8",
-    paddingHorizontal: 0.25,
-    paddingVertical: 0.15,
-  },
-  textarea: {
-    width: "100%",
-    borderWidth: 1,
-    borderColor: "#cccccc",
-    backgroundColor: "#f8f8f8",
-    paddingHorizontal: 0.25,
-    paddingVertical: 0.15,
-  },
-  InputFocus: {
-    ...Platform.select({
-      web: {
-        outlineStyle: "none",
-      },
-    }),
-    backgroundColor: "#ebebeb",
-    borderColor: "#510077",
-    borderWidth: 1,
-  },
-  textareaFocus: {
-    ...Platform.select({
-      web: {
-        outlineStyle: "none",
-      },
-    }),
-    backgroundColor: "#ebebeb",
-    borderColor: "#510077",
-    borderWidth: 1,
-  },
-  formControlInvalidLabel: {
-    color: "#ff0000",
-  },
-  formControlInvalidP: {
-    color: "#ff0000",
-  },
-
-  formControlInvalidInput: {
-    borderColor: "#ff0000",
-    backgroundColor: "#ffd1d1",
-  },
-  formControlInvalidTextarea: {
-    borderColor: "#ff0000",
-    backgroundColor: "#ffd1d1",
-  },
-  navLink: {
-    margin: 0,
-    padding: 0,
-    width: "100%",
-    height: "100%",
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  navLinkli: {
-    margin: 1,
-  },
-
-  navLinka: {
-    borderColor: "transparent",
-    color: "#292929",
-    textDecorationLine: "none",
-    padding: 0.5,
-  },
-
-  navLinkAHover: {
-    backgroundColor: Colors.light.tint,
-    borderColor: "transparent",
-    color: "#292929",
-  },
-  navLinkAActive: {
-    backgroundColor: Colors.light.tint,
-    borderColor: "transparent",
-    color: "#292929",
-  },
-
-  navLinkbutton: {
-    cursor: "pointer",
-    borderColor: "#a68753",
-    borderWidth: 1,
-    backgroundColor: "transparent",
-    color: Colors.light.tint,
-    padding: 0.5,
-  },
-
-  navLinkbuttonFocus: {
-    ...Platform.select({
-      web: {
-        outlineStyle: "none",
-      },
-    }),
-    flex: 1,
-  },
-
-  navLinkbuttonHover: {
-    backgroundColor: Colors.light.tint,
-    color: "#ffffff",
-  },
-  navLinkbuttonActive: {
-    backgroundColor: Colors.light.tint,
-  },
-  center: {
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  placeForm: {
-    position: "relative",
-    marginHorizontal: "auto",
-    marginVertical: 0,
-    paddingHorizontal: 10,
-    width: "90%",
-    // maxWidth: 40,
-    maxWidth: "100%",
-    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.26)",
-    borderRadius: 6,
-    backgroundColor: "#ffffff",
-  },
-  height25: {
-    height: 25,
-  },
-  authenticationLabel: {
-    marginTop: 30,
-    fontSize: 16,
-  },
-  authenticationInput: {
-    height: 40,
-    width: "100%",
-    backgroundColor: "rgba(255, 255, 255, 0.07)",
-    borderRadius: 3,
-    paddingHorizontal: 10,
-    paddingVertical: 0,
-    marginTop: 8,
-    fontSize: 14,
-    fontWeight: 300,
-  },
-  authenticationGeneral: {
-    color: "#ffffff",
-    letterSpacing: 0.5,
-  },
-  authenticationFormControlInvalidInput: {
-    backgroundColor: "rgba(255, 0, 0, 0.50)",
-  },
-  authenticationFormControlValidInput: {
-    backgroundColor: "rgba(255, 255, 0, 0.50)",
-  },
-  authenticationFormControlnput: {
-    // backgroundColor: "rgba(255, 255, 255, 0.07)",
-    backgroundColor: "rgba(230, 218, 218, 0.50)",
-    height: 40,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-  },
-  authenticationFormControlInputFocus: {
-    backgroundColor: "rgba(255, 255, 255, 0.07)",
-  },
-  authenticationFormControlInputIsWebkitAutofill: {
-    backgroundColor: "rgba(255, 255, 255, 0.07)",
-  },
-  authenticationFormControlInputIsAutofill: {
-    backgroundColor: "rgba(255, 255, 255, 0.07)",
-  },
-  tabContainer: {
-    justifyContent: "center",
-  },
-  tabContainerButton: {
-    minWidth: 160,
-  },
-  rowContainer: {
-    flexDirection: "row",
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "stretch",
-  },
-  autoFlex: {
-    flex: 1,
-  },
-  cross: {
-    color: "#ff0000",
-  },
-  check: {
-    color: "#00ff00",
-  },
-  defaultFont: {
-    fontFamily: "Monteserrat",
-    fontWeight: 400,
-    fontStyle: "normal",
-  },
-  iconWrapper: {
-    margin: 8,
-    borderRadius: 20,
-  },
-  labelGeneral: {
-    paddingVertical: 5,
-  },
-  labelNormal: {
-    paddingTop: 5,
-  },
+  formControl: { marginHorizontal: 0, marginVertical: 8 },
+  label: { fontWeight: "700", marginBottom: 6, color: "#294B55" },
+  input: { width: "100%", borderWidth: 1, borderColor: "#D5E3E7", backgroundColor: "#F8FBFC", paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, color: "#183B45" },
+  textarea: { width: "100%", minHeight: 92, borderWidth: 1, borderColor: "#D5E3E7", backgroundColor: "#F8FBFC", paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, color: "#183B45" },
+  InputFocus: { ...Platform.select({ web: { outlineStyle: "none" } }), backgroundColor: "#FFFFFF", borderColor: "#087F8C", borderWidth: 1.5 },
+  textareaFocus: { ...Platform.select({ web: { outlineStyle: "none" } }), backgroundColor: "#FFFFFF", borderColor: "#087F8C", borderWidth: 1.5 },
+  formControlInvalidLabel: { color: "#C7463D" },
+  formControlInvalidP: { color: "#C7463D" },
+  formControlInvalidInput: { borderColor: "#C7463D", backgroundColor: "#FFF5F4" },
+  formControlInvalidTextarea: { borderColor: "#C7463D", backgroundColor: "#FFF5F4" },
+  navLink: { margin: 0, padding: 0, width: "100%", height: "100%", flexDirection: "column", justifyContent: "center", alignItems: "center" },
+  navLinkli: { margin: 1 },
+  navLinka: { borderColor: "transparent", color: "#294B55", textDecorationLine: "none", padding: 2 },
+  navLinkAHover: { backgroundColor: Colors.light.tint, borderColor: "transparent", color: "#FFFFFF" },
+  navLinkAActive: { backgroundColor: Colors.light.tint, borderColor: "transparent", color: "#FFFFFF" },
+  navLinkbutton: { cursor: "pointer", borderColor: "#087F8C", borderWidth: 1, backgroundColor: "transparent", color: Colors.light.tint, padding: 8, borderRadius: 10 },
+  navLinkbuttonFocus: { ...Platform.select({ web: { outlineStyle: "none" } }), flex: 1 },
+  navLinkbuttonHover: { backgroundColor: Colors.light.tint, color: "#FFFFFF" },
+  navLinkbuttonActive: { backgroundColor: Colors.light.tint },
+  center: { justifyContent: "center", alignItems: "center" },
+  placeForm: { position: "relative", marginHorizontal: "auto", marginVertical: 12, paddingHorizontal: 16, paddingVertical: 18, width: "92%", maxWidth: 680, borderRadius: 18, backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#E1ECEF", elevation: 3, shadowColor: "#173E48", shadowOpacity: 0.07, shadowRadius: 12, shadowOffset: { width: 0, height: 5 } },
+  height25: { height: 25 },
+  authenticationLabel: { marginTop: 18, fontSize: 15, color: "#294B55", fontWeight: "600" },
+  authenticationInput: { height: 46, width: "100%", backgroundColor: "#F5F9FA", borderRadius: 10, paddingHorizontal: 12, marginTop: 8, fontSize: 15, borderWidth: 1, borderColor: "#D5E3E7", color: "#183B45" },
+  authenticationGeneral: { color: "#183B45", letterSpacing: 0.2 },
+  authenticationFormControlInvalidInput: { backgroundColor: "#FFF5F4", borderColor: "#C7463D" },
+  authenticationFormControlValidInput: { backgroundColor: "#F0FAF8", borderColor: "#80C8BD" },
+  authenticationFormControlnput: { backgroundColor: "#F5F9FA", height: 46, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: "#D5E3E7", color: "#183B45" },
+  authenticationFormControlInputFocus: { backgroundColor: "#FFFFFF", borderColor: "#087F8C" },
+  authenticationFormControlInputIsWebkitAutofill: { backgroundColor: "#FFFFFF" },
+  authenticationFormControlInputIsAutofill: { backgroundColor: "#FFFFFF" },
+  tabContainer: { justifyContent: "center" },
+  tabContainerButton: { minWidth: 160 },
+  rowContainer: { flexDirection: "row", width: "100%", justifyContent: "center", alignItems: "stretch" },
+  autoFlex: { flex: 1 },
+  cross: { color: "#C7463D" },
+  check: { color: "#16866F" },
+  defaultFont: { fontFamily: "Montserrat", fontWeight: "400", fontStyle: "normal" },
+  iconWrapper: { margin: 8, borderRadius: 20 },
+  labelGeneral: { paddingVertical: 5 },
+  labelNormal: { paddingTop: 5, color: "#52727B" },
 });
-
 export default globalStyle;

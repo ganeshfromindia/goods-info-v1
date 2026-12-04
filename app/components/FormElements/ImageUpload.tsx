@@ -230,6 +230,7 @@ const ImageUpload: any = memo((props: any) => {
   );
 });
 
+ImageUpload.displayName = "ImageUpload";
 export default ImageUpload;
 
 const styles = StyleSheet.create({

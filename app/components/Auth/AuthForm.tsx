@@ -1,5 +1,6 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
 
+
 import Card from "../UIElements/Card";
 import Input from "../FormElements/Input";
 import ErrorModal from "../UIElements/ErrorModal";
@@ -21,6 +22,8 @@ import {
   StatusBar,
   Alert,
   Button,
+  KeyboardAvoidingView,
+  Platform
 } from "react-native";
 import ButtonComp from "../FormElements/Button";
 import { AuthContext } from "@/store/auth-context";
@@ -279,16 +282,23 @@ const AuthForm = () => {
       {isLoading && <LoadingSpinner asOverlay />}
       {!isLoading && (
         <View>
-          <ScrollView
-            contentContainerStyle={{
-              minHeight: scrollViewMinHeight,
-              overflow: "scroll",
-              justifyContent: "space-between",
-              flexGrow: 1,
-            }}
-          >
-            <View style={styles.authenticationContainer}>
-              <Card style={[styles.authentication, styles.authenticationCard]}>
+            {/* <Card > */}
+            {/* <View style={styles.authenticationContainer}> */}
+                  {/* <ScrollView
+                    contentContainerStyle={{
+                      // minHeight: scrollViewMinHeight,
+                     
+                      flexGrow: 1,
+                    }}
+                  > */}
+              <Card >
+                  <KeyboardAvoidingView
+                  keyboardVerticalOffset={30}
+                  behavior="padding" 
+        >
+          <ScrollView>
+          
+              {/* <View style={[styles.authentication]}> */}
                 <View style={styles.authenticationForm}>
                   <Text
                     style={[
@@ -299,6 +309,7 @@ const AuthForm = () => {
                     {/* {isLoginMode ? "Login here" : "Please SignUp"} */}
                     Login here
                   </Text>
+                 
                   {!isLoginMode && (
                     <Input
                       element="input"
@@ -333,6 +344,8 @@ const AuthForm = () => {
                     authLabel={true}
                     authGeneral={true}
                   />
+                 
+          
                   {!aadhaarField && (
                     <Input
                       element="input"
@@ -346,8 +359,11 @@ const AuthForm = () => {
                       authLabel={true}
                       authGeneral={true}
                       secure={true}
+                     
                     />
                   )}
+                 
+                      
                   {aadhaarField && (
                     <Input
                       key={"aadhaar"}
@@ -383,11 +399,11 @@ const AuthForm = () => {
                   {!aadhaarField && (
                     <View style={styles.authenticationButton}>
                       <ButtonComp
-                        mode={true}
+                        // mode={true}
                         normal={true}
                         buttonfont={true}
                         maxwidth={true}
-                        submit
+                        type="button"
                         disabled={!formState.isValid}
                         onClick={authSubmitHandler}
                         // title={isLoginMode ? "Login" : "Sign Up"}
@@ -435,13 +451,13 @@ const AuthForm = () => {
                         width: "100%",
                         paddingEnd: 7,
                         paddingTop: 15,
-                      }}
+                        }}
                     >
                       <TouchableOpacity onPress={forgotPwdPreHandler}>
                         <ThemedText>Switch to Login</ThemedText>
-                      </TouchableOpacity>
-                    </View>
-                  )} */}
+                        </TouchableOpacity>
+                        </View>
+                        )} */}
                 </View>
                 {/* <View style={[styles.authenticationButton, styles.top]}>
                   <ButtonComp
@@ -454,9 +470,12 @@ const AuthForm = () => {
                     title={`Switch To ${isLoginMode ? "Sign Up" : "Login"}`}
                   ></ButtonComp>
                 </View> */}
+                </ScrollView>
+                </KeyboardAvoidingView>
               </Card>
-            </View>
-            <View style={globalStyle.rowContainer}>
+                        {/* </ScrollView>  */}
+            {/* </View> */}
+            {/* <View style={globalStyle.rowContainer}>
               <View style={globalStyle.autoFlex}>
                 <ButtonComp href={"https://picjumbo.com/author/viktorhanacek/"}>
                   Photo by Viktor Hanacek
@@ -467,8 +486,7 @@ const AuthForm = () => {
                   picjumbo.com
                 </ButtonComp>
               </View>
-            </View>
-          </ScrollView>
+            </View> */}
         </View>
       )}
       <Modal
@@ -518,8 +536,8 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   authentication: {
-    width: "80%",
-    maxWidth: "80%",
+    width: "100%",
+    maxWidth: "100%",
     marginHorizontal: "auto",
     marginVertical: 0,
     textAlign: "center",
@@ -527,11 +545,11 @@ const styles = StyleSheet.create({
   },
   authenticationCard: {
     boxShadow: "none",
-    paddingTop: 50,
+    paddingTop: 10,
     borderRadius: 17,
   },
   authenticationForm: {
-    marginVertical: 18,
+    margin: 0,
     height: "100%",
     width: "100%",
     backgroundColor: "rgba(255, 255, 255, 0.13)",
@@ -539,7 +557,7 @@ const styles = StyleSheet.create({
     backdropFilter: "blur(10px)",
     borderColor: "rgba(255, 255, 255, 0.1)",
     borderWidth: 2,
-    boxShadow: "0 0 40px rgba(8, 7, 16, 0.6)",
+    // boxShadow: "0 0 40px rgba(8, 7, 16, 0.6)",
     paddingHorizontal: 35,
     paddingVertical: 50,
   },
@@ -548,7 +566,7 @@ const styles = StyleSheet.create({
     fontWeight: 500,
     lineHeight: 42,
     textAlign: "center",
-    color: "#ffffff",
+    color: "#212121",
   },
   authenticationPlaceholder: {
     color: "#e5e5e5",
@@ -594,5 +612,9 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
   },
 });

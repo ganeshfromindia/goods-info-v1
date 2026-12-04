@@ -9,7 +9,7 @@ export default function TabLayout() {
       <Stack.Screen name="index" options={{ headerShown: false, title: "" }} />
 
       <Stack.Screen name="logout" options={{ headerShown: false, title: "" }} />
-
+      
       <Stack.Screen
         name="categories"
         options={{

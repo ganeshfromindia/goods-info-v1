@@ -1,7 +1,7 @@
 export const Colors = {
-  primary100: '#f9beda',
-  primary500: '#c30b64',
-  primary800: '#610440',
-  error100: '#fcdcbf',
-  error500: '#f37c13',
-}
+  primary100: "#DDF4F2",
+  primary500: "#087F8C",
+  primary800: "#075B66",
+  error100: "#FCE8E7",
+  error500: "#C7463D",
+};

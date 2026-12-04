@@ -1,40 +1,29 @@
 import React from "react";
-
 import { StyleSheet, View } from "react-native";
 
-const Card = (props: any) => {
-  return (
-    <View
-      style={[
-        styles.card,
-        props.cardProduct && styles.cardProduct,
-        props.center && styles.center,
-        props && props.style,
-      ]}
-    >
-      {props.children}
-    </View>
-  );
-};
-
+const Card = (props: any) => (
+  <View style={[styles.card, props.cardProduct && styles.cardProduct, props.center && styles.center, props.style]}>
+    {props.children}
+  </View>
+);
 export default Card;
 
 const styles = StyleSheet.create({
-  cardProduct: {
-    backgroundColor: "transparent",
-    paddingTop: 30,
-  },
+  cardProduct: { backgroundColor: "transparent", paddingTop: 18, paddingBottom: 20 },
   card: {
     position: "relative",
     margin: 0,
-    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.26)",
-    borderRadius: 6,
-    padding: 1,
-    overflow: "scroll",
+    backgroundColor: "#FFFFFF",
+    borderColor: "#E1ECEF",
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 12,
+    overflow: "visible",
+    elevation: 2,
+    shadowColor: "#173E48",
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
-  center: {
-    textAlign: "center",
-    justifyContent: "center",
-    alignItems: "center",
-  },
+  center: { justifyContent: "center", alignItems: "center" },
 });

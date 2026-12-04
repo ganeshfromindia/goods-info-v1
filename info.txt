@@ -1,11 +1,20 @@
 eas build:configure
 eas build:configure this generates project id
 
+npx expo prebuild --clean
+npx expo prebuild
+npx expo run:android
+npx expo run:ios
+
+eas build --platform android --profile development
+eas build --platform android --profile development --local  needs linux or macos
+
+eas build 
+
+
 set NODE_OPTIONS=--openssl-legacy-provider
 
 emulator wipe data 
-
-eas build 
 
 ios autolinking
 cd ios && pod install && cd ..
@@ -19,13 +28,6 @@ set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npx react-native run-android
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npx expo start 
 https://me.developers.google.com/u/107201325528489368008
 
-npx expo prebuild --clean
-npx expo prebuild
-npx expo run:android
-npx expo run:ios
-
-eas build --platform android --profile development
-eas build --platform android --profile development --local  needs linux or macos
 
 
 api-infoportal-backend-15zr.onrender.com
@@ -52,7 +54,7 @@ make sure you implement bio metric login to enter home screen
 
 expo prebuild
 
-
+he 64-bit ARMv8 (or ARMv9) instruction set architecture (often abbreviated as arm64 or aarch64).
 
 npx expo install expo-dev-client
 eas build --platform android --profile development
@@ -74,6 +76,1400 @@ https://huyha.zone/blog/post/building-react-native-biometric-authentication-face
 
 
 eas build --platform android --profile production
+
+
+https://app-privacy-policy-generator.firebaseapp.com/
+2
+
+
+3	
+घटे भारती ब
+Other	37	Maharashtra	मुंबई उप	52 - MULUND	132 -Mulund (E) Off Navdhar Marg,	1140
+46	
+ासी घटे दत्ताराम
+वब सखाराम
+Other	71	Maharashtra	मुंबई उप	52 - MULUND	132 -Mulund (E) Off Navdhar Marg,	1137	
+
+30	
+घटे मंगला
+दत्ताराम
+Other	65	Maharashtra	मुंबई उप	52 - MULUND	132 -Mulund (E) Off Navdhar Marg,	1138	
+
+1	
+घटे गणेश ब
+दत्ताराम
+Other	25	Maharashtra	मुंबई उप	52 - MULUND	132 -Mulund (E) Off Navdhar Marg,	1139	
+
+expo@54.0.33 - expected version: ~54.0.37
+  expo-asset@12.0.12 - expected version: ~12.0.14
+  expo-constants@18.0.13 - expected version: ~18.0.14
+  expo-file-system@18.1.11 - expected version: ~19.0.24
+  expo-font@14.0.11 - expected version: ~14.0.12
+  expo-linking@8.0.11 - expected version: ~8.0.12
+  expo-router@6.0.23 - expected version: ~6.0.24
+  expo-web-browser@15.0.10 - expected version: ~15.0.11
+  react-native@0.81.4 - expected version: 0.81.5
+  react-native-webview@13.16.1 - expected version: 13.15.0
+  
+  npm install 
+
+
+
+import React, { useContext, useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import Loading from "../../../../components/Loading";
+import UpgraderForm from "../../../../components/Input/UpgradeForm";
+import useCrrdSql from "../../../../../hooks/CrudActionSql";
+import useCrudMongo from "../../../../../hooks/CrudAction";
+import BackButton from "../../../../components/Models/BackButton";
+import { ThemeContext } from "../../../../../hooks/ThemeContext";
+import ArrayForm from "../../../../components/Input/ArrayForm";
+import axios from "axios";
+import { toast } from "react-toastify";
+import SQLSercarhField from "../../../../sqlcompo/SqlSerachField";
+import { IoMdClose } from "react-icons/io";
+
+const VehicleChallanAction = () => {
+  const { id } = useParams();
+  const { sql } = useContext(ThemeContext);
+  const sqlmyUrl = "vehicle_challan";
+  const mongomyUrl = "/api/vehicle_challan";
+  const backUrl = "/vehicle_challan";
+
+  const useCrudAction = sql ? useCrrdSql : useCrudMongo;
+  const myUrl = sql ? sqlmyUrl : mongomyUrl;
+
+  const dbUrl = import.meta.env.VITE_Mongo_SERV_KEY;
+
+  const [invoiceDet, setInvoiceDet] = useState([
+    {
+      invoice_date: "",
+      freight_name: "",
+      parts_id: "",
+      unit_id: "",
+      article: "",
+      wt_km: "",
+      load_fact: "",
+      rate: "",
+      freight: "",
+      second_freight: "",
+      cha_vin_no: "",
+      docket_no: "",
+      nos_of_boxes: "",
+      seal_no: "",
+      inv_no: "",
+      inv_val: "",
+      engine_no: "",
+      col: "",
+      delivery_qty: "",
+      damaged_code: "",
+      damage_qty: "",
+      damage_value: "",
+      damage_remark: "",
+    },
+  ]);
+
+  const dummyData = {
+    ack_dt: "",
+    ack_no: "",
+    adv_by_cash: "",
+    adv_by_rtgs: "",
+    agent: "",
+    bank_ac_no: "",
+    bank_city: "",
+    bank_name: "",
+    bill_mode: "",
+    cess: "",
+    cgst: "",
+    challan_date: "",
+    challan_no: "",
+    co_gst_no: "",
+    destination: "",
+    destination_address: "",
+    diesel_amt: "",
+    driver_mobile_no: "",
+    driver_name: "",
+    due_amt: "",
+    due_payable_at: "",
+    effective_freight_amt: "",
+    freight_memo_ref_no: "",
+    gst_applicable: "",
+    ifsc_code: "",
+    igst: "",
+    irn_no: "",
+    issuing_branch: "",
+    market_veh_no: "",
+    net_amt: "",
+    profit: "",
+    rate: "",
+    remark: "",
+    remark_gst: "",
+    round_off: "",
+    round_off_amt: "",
+    source: "",
+    source_address: "",
+    sundry_pty_gst_no: "",
+    total_distance: "",
+    transportation_charges: "",
+    transportation_charges_percentile: "",
+    veh_reg_no: "",
+    voucher_date_advance: "",
+    voucher_no_advance: "",
+    voucher_no_purchase: "",
+    voucher_type: "",
+  };
+
+  const {
+    formData,
+    validateSingleField,
+    loading,
+    handleManyAddOrUpdate,
+    handleKeyDown,
+    handleChanges,
+  } = useCrudAction({ id, myUrl, backUrl, dummyData });
+
+  console.log(formData);
+
+  const [gcDetails, setGcDetails] = useState([
+    {
+      consignee: "",
+      consigner: "",
+      content_text: "",
+      destination: "",
+      eff_freight: "",
+      gc_freight: "",
+      gc_lr_no: "",
+      income: "",
+      total_qty: "",
+      total_wt: "",
+    },
+  ]);
+
+  const [errors, setErrors] = useState({});
+  const [formDataState, setFormDataState] = useState({});
+  const [gcDetailsErrors, setGcDetailsErrors] = useState([]);
+  const [deletegcDetails, setDeleteGcDetails] = useState([]);
+  const gcRef = useRef();
+
+  const [cgstl, setCgstl] = useState(0);
+  const [sgstl, setSgstl] = useState(0);
+  const [igstl, setIgstl] = useState(0);
+  const [cessl, setCessl] = useState(0);
+  const [cessValue, setCessValue] = useState(0);
+  const [isID, setIsID] = useState(false);
+  const [toggleForm, setToggleForm] = useState(true);
+
+  const fetchChildData = async () => {
+    try {
+      const res = await axios.get(
+        `${import.meta.env.VITE_SQL_SERV_KEY}/api/common/child`,
+        {
+          params: {
+            table: "vehicle_challan_gc_details",
+            where: `vehicle_challan_id = ${id}`,
+          },
+        },
+      );
+      //setVehiclesStatus(res.data.data);
+      setGcDetails(res.data.data);
+    } catch (err) {
+      console.error("Error fetching data:", err);
+    }
+  };
+
+  useEffect(() => {
+    if (id) {
+      fetchChildData();
+      setToggleForm(false);
+    } else {
+      setToggleForm(true);
+    }
+  }, [id]);
+
+  useEffect(() => {
+    setCgstl(parseFloat(formData.cgst) > 0 ? parseInt(formData.rate) / 2 : 0);
+    setSgstl(parseFloat(formData.sgst) > 0 ? parseInt(formData.rate) / 2 : 0);
+    setIgstl(parseFloat(formData.igst) > 0 ? parseInt(formData.rate) : 0);
+    setCessl(parseFloat(formData.cess) > 0 ? parseInt(formData.rate) / 2 : 0);
+
+    setFormDataState({ ...formData });
+  }, [formData]);
+
+  const handleEffFreightRateChange = async (
+    value,
+    fieldName,
+    allData,
+    setFormData,
+    setErrors,
+  ) => {
+    if (!value) return;
+    let totalTransportationCharges;
+    let totalEffFreight;
+    try {
+      totalEffFreight = gcDetails.reduce((acc, curr, index) => {
+        acc = parseFloat(acc) + parseFloat(curr.eff_freight);
+        return acc;
+      }, 0);
+      totalTransportationCharges = (totalEffFreight * value) / 100;
+      console.log(totalTransportationCharges);
+      if (totalTransportationCharges) {
+        await setFormDataState((prev) => ({
+          ...prev,
+          transportation_charges: totalTransportationCharges,
+        }));
+        allData.transportation_charges = totalTransportationCharges;
+
+        calculateTaxableTotal(
+          totalTransportationCharges,
+          "transportation_charges",
+          allData,
+          setFormDataState,
+          setErrors,
+        );
+      }
+    } catch (error) {
+      console.error("Error fetching freight addon data:", error);
+    }
+  };
+  const handleEffFreightChange = async (
+    value,
+    fieldName,
+    rowIndex,
+    allRows,
+    setRows,
+  ) => {
+    if (!value) return;
+    let totalEffFreight;
+    try {
+      totalEffFreight = gcDetails.reduce((acc, curr, index) => {
+        acc = parseFloat(acc) + parseFloat(curr.eff_freight);
+        return acc;
+      }, 0);
+      if (totalEffFreight) {
+        setFormDataState((prev) => ({
+          ...prev,
+          effective_freight_amt: totalEffFreight,
+        }));
+      }
+    } catch (error) {
+      console.error("Error fetching freight addon data:", error);
+    }
+  };
+  const handleGCChange = async (
+    value,
+    fieldName,
+    rowIndex,
+    allRows,
+    setRows,
+  ) => {
+    if (!value) {
+      const updated = [...allRows];
+      updated[rowIndex] = {
+        ...updated[rowIndex],
+        content_text: "",
+        total_wt: "",
+        total_qty: "",
+        total_wt: "",
+        consigner: "",
+        consignee: "",
+        destination: "",
+        income: "",
+        gc_freight: "",
+        eff_freight: "",
+      };
+
+      setRows(updated);
+    }
+    console.log(allRows);
+    let gcRes;
+    try {
+      try {
+        gcRes = await axios.get(
+          `${import.meta.env.VITE_SQL_SERV_KEY}/api/common/child`,
+          {
+            params: {
+              table: "gc_booking",
+              where: `id = ${value}`,
+            },
+          },
+        );
+      } catch (err) {
+        console.error("Error fetching child data:", err);
+      }
+
+      let data = gcRes.data.data[0];
+      if (data) {
+        const updated = [...allRows];
+        updated[rowIndex] = {
+          ...updated[rowIndex],
+          content_text: "",
+          total_wt: data.total_wt_km,
+          total_qty: data.total_articles,
+          total_wt: data.total_wt_km,
+          consigner: data.client_consiner_id,
+          consignee: data.client_consinee_id,
+          destination: data.city_dest_id,
+          income: "",
+          gc_freight: data.max_freight,
+          eff_freight: data.current_freight_total,
+        };
+
+        setRows(updated);
+      } else {
+        setGCDetails([]);
+      }
+    } catch (error) {
+      console.error("Error fetching freight addon data:", error);
+    }
+  };
+
+  useEffect(() => {
+    console.log(isID);
+    if (isID) {
+      calculateTaxableTotal();
+    }
+  }, [gcDetails]);
+
+  const companyGSTChange = async (
+    value,
+    fieldName,
+    allData,
+    setFormData,
+    setErrors,
+  ) => {
+    try {
+      let gstNoData;
+      let gstTaxRes;
+      try {
+        gstNoData = await axios.get(
+          `${import.meta.env.VITE_SQL_SERV_KEY}/api/common/child`,
+          {
+            params: {
+              table: "gst_setups",
+              where: `id = '${value}'`,
+            },
+          },
+        );
+      } catch (err) {
+        console.error("Error fetching child data:", err);
+      }
+      gstNoData = gstNoData.data.data[0];
+      if (gstNoData) {
+        try {
+          gstTaxRes = await axios.get(
+            `${import.meta.env.VITE_SQL_SERV_KEY}/api/common/child`,
+            {
+              params: {
+                table: "tax_class",
+                where: `name = '${gstNoData.gst_no}'`,
+              },
+            },
+          );
+          gstTaxRes = gstTaxRes.data.data[0];
+          await setFormDataState((prev) => ({
+            ...prev,
+            rate: gstTaxRes
+              ? parseInt(gstTaxRes.cgst) + parseInt(gstTaxRes.sgst)
+              : "0",
+          }));
+          allData.rate = parseInt(gstTaxRes.cgst) + parseInt(gstTaxRes.sgst);
+          setCessValue(0);
+          // setCessValue(gstTaxRes ? parseInt(gstTaxRes.cess) : "0")
+          // allData.cess = gstTaxRes ? parseInt(gstTaxRes.cess) : "0";
+          // allData.cess = "0";
+          calculateTaxableTotal(
+            value,
+            fieldName,
+            allData,
+            setFormData,
+            setErrors,
+          );
+        } catch (err) {
+          console.error("Error fetching child data:", err);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching freight addon data:", error);
+    }
+  };
+  const calculateTaxableTotal = async (
+    value,
+    fieldName,
+    allData,
+    setFormData,
+    setErrors,
+  ) => {
+    console.log(fieldName);
+    console.log(gcDetails);
+    console.log(allData);
+    console.log(value);
+    try {
+      if (
+        fieldName != "eff_freight" &&
+        (!(
+          gcDetails &&
+          gcDetails.length > 0 &&
+          gcDetails.every((data) => data.eff_freight.trim())
+        ) ||
+          (allData && !allData.gst_applicable.toString().trim()) ||
+          (allData && !allData.rate.toString().trim()) ||
+          (allData && !allData.transportation_charges.toString().trim()) ||
+          (allData && !allData.sundry_pty_gst_no.toString().trim()) ||
+          (allData && !allData.co_gst_no.toString().trim()))
+      ) {
+        return;
+      } else {
+        let amtTotal;
+        amtTotal = gcDetails.reduce((acc, curr, index) => {
+          acc = parseFloat(acc) + parseFloat(curr.eff_freight);
+          return acc;
+        }, 0);
+        setFormDataState((prev) => ({
+          ...prev,
+          effective_freight_amt: amtTotal,
+        }));
+      }
+
+      console.log("test");
+
+      let taxableTotal = parseFloat(allData.transportation_charges);
+
+      let sundry_pty_state_code =
+        (allData && allData.sundry_pty_gst_no.toString().slice(0, 2)) ||
+        (formDataState &&
+          formDataState.sundry_pty_gst_no.toString().slice(0, 2));
+      let co_state_code =
+        (allData && allData.co_gst_no.toString().slice(0, 2)) ||
+        (formDataState && formDataState.co_gst_no.toString().slice(0, 2));
+      if (
+        (allData && allData.gst_applicable == "Yes") ||
+        (formDataState && formDataState.gst_applicable == "Yes")
+      ) {
+        if (co_state_code == sundry_pty_state_code) {
+          setIgstl((prev) =>
+            parseInt(
+              (allData && allData.rate) ||
+                (formDataState && formDataState.rate),
+            ),
+          );
+          setCgstl((prev) => 0);
+          setSgstl((prev) => 0);
+          setCessl((prev) => parseInt(cessValue));
+          calculateTotal(
+            taxableTotal,
+            0,
+            0,
+            parseInt(
+              (allData && allData.rate) ||
+                (formDataState && formDataState.rate),
+            ),
+            parseInt(cessValue),
+          );
+        } else {
+          setIgstl((prev) => 0);
+          setCgstl(
+            (prev) =>
+              parseInt(
+                (allData && allData.rate) ||
+                  (formDataState && formDataState.rate),
+              ) / 2,
+          );
+          setSgstl(
+            (prev) =>
+              parseInt(
+                (allData && allData.rate) ||
+                  (formDataState && formDataState.rate),
+              ) / 2,
+          );
+          setCessl((prev) => parseInt(cessValue));
+          calculateTotal(
+            taxableTotal,
+            parseInt(
+              (allData && allData.rate) ||
+                (formDataState && formDataState.rate),
+            ) / 2,
+            parseInt(
+              (allData && allData.rate) ||
+                (formDataState && formDataState.rate),
+            ) / 2,
+            0,
+            parseInt(cessValue),
+          );
+        }
+      } else if (
+        (allData && allData.gst_applicable == "No") ||
+        (formDataState && formDataState.gst_applicable == "No")
+      ) {
+        setFormDataState((prev) => ({
+          ...prev,
+          sundry_pty_gst_no: "",
+          co_gst_no: "",
+        }));
+        setIgstl((prev) => 0);
+        setCgstl((prev) => 0);
+        setSgstl((prev) => 0);
+        setCessl((prev) => 0);
+        calculateTotal(taxableTotal, 0, 0, 0, 0);
+      }
+    } catch (error) {
+      console.error("Error fetching freight addon data:", error);
+    }
+  };
+  const calculateTotal = (taxableAmt, cgst, sgst, igst, cess) => {
+    console.log(taxableAmt, cgst, sgst, igst, cess);
+    let calccgst = (parseFloat(taxableAmt) * parseFloat(cgst)) / 100;
+    let calcsgst = (parseFloat(taxableAmt) * parseFloat(sgst)) / 100;
+    let calcigst = (parseFloat(taxableAmt) * parseFloat(igst)) / 100;
+    let calccess = (parseFloat(taxableAmt) * parseFloat(cess)) / 100;
+
+    let finalTotal =
+      parseFloat(taxableAmt) +
+      ((parseFloat(taxableAmt) * parseFloat(cgst)) / 100 +
+        (parseFloat(taxableAmt) * parseFloat(sgst)) / 100 +
+        (parseFloat(taxableAmt) * parseFloat(igst)) / 100 +
+        (parseFloat(taxableAmt) * parseFloat(cess)) / 100);
+
+    setFormDataState((prev) => ({
+      ...prev,
+      cgst: calccgst.toFixed(2),
+      sgst: calcsgst.toFixed(2),
+      igst: calcigst.toFixed(2),
+      cess: calccess.toFixed(2),
+      eff_freight: taxableAmt,
+      net_amt: finalTotal.toFixed(2),
+    }));
+  };
+  const handleRoundOffFlag = async (
+    value,
+    fieldName,
+    allData,
+    setFormData,
+    setErrors,
+  ) => {
+    try {
+      let numericRegex = /^[0-9]+$/;
+      if (!numericRegex.test(parseInt(allData.transportation_charges))) {
+        return;
+      }
+      console.log(5);
+      if (value) {
+        let totalToBeRounded =
+          parseFloat(allData.transportation_charges) +
+          parseFloat(allData.cgst) +
+          parseFloat(allData.sgst) +
+          parseFloat(allData.igst) +
+          parseFloat(allData.cess);
+
+        let roundedTotal = Math.round(totalToBeRounded);
+
+        let difference =
+          totalToBeRounded < roundedTotal
+            ? parseFloat(roundedTotal) - parseFloat(totalToBeRounded)
+            : parseFloat(totalToBeRounded) - parseFloat(roundedTotal);
+
+        setFormData({
+          ...allData,
+          net_amt: parseFloat(roundedTotal).toFixed(2),
+          round_off_amt: parseFloat(difference).toFixed(2),
+        });
+      } else {
+        let totalToBeRounded =
+          parseFloat(allData.transportation_charges) +
+          parseFloat(allData.cgst) +
+          parseFloat(allData.sgst) +
+          parseFloat(allData.igst) +
+          parseFloat(allData.cess);
+        setFormData((prev) => ({
+          ...prev,
+          net_amt: parseFloat(totalToBeRounded).toFixed(2),
+          round_off_amt: 0,
+        }));
+      }
+    } catch (error) {
+      console.error("Error fetching freight addon data:", error);
+    }
+  };
+
+  const handleFreight = async (
+    value,
+    fieldName,
+    rowIndex,
+    allRows,
+    setRows,
+  ) => {
+    try {
+      if (!value) return;
+      if (!fieldName) {
+        const updated2 = [...allRows];
+        updated2[rowIndex] = {
+          ...updated[rowIndex],
+          freight_name: "",
+          freight: "",
+          parts_id: "",
+          wt_km: "",
+          second_freight: "",
+        };
+
+        setRows(updated2);
+      }
+
+      const response = await axios.get(
+        `${import.meta.env.VITE_SQL_SERV_KEY}/api/common/child`,
+        {
+          params: { table: "freight_receivable", where: `id = ${value}` },
+        },
+      );
+
+      const freight_receivable = response.data.data?.[0];
+      if (!freight_receivable) return;
+
+      const updated = [...allRows];
+      updated[rowIndex] = {
+        ...updated[rowIndex],
+        freight_name: freight_receivable.id || "",
+        freight: freight_receivable.frt_no || "",
+        parts_id: freight_receivable.part_id || "",
+        wt_km: freight_receivable.dist || "",
+        second_freight: freight_receivable.sec_frt_new || "",
+      };
+
+      setRows(updated);
+    } catch (error) {
+      console.error("Error fetching freight receivable data:", error);
+    }
+  };
+
+  const field1 = [
+    {
+      label: "Voucher Type",
+      name: "voucher_type",
+      type: "text",
+      required: true,
+      error: errors.voucher_type,
+    },
+    {
+      label: "Challan No",
+      name: "challan_no",
+      type: "text",
+      required: true,
+      error: errors.challan_no,
+    },
+    {
+      label: "Bill Mode",
+      name: "bill_mode",
+      type: "text",
+      required: true,
+      error: errors.bill_mode,
+    },
+    {
+      label: "Source",
+      name: "source",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "cities" : `${dbUrl}/api/cities`,
+      displayField: "name",
+      required: true,
+      error: errors.source,
+    },
+    {
+      label: "Address",
+      name: "source_address",
+      type: "textarea",
+      required: false,
+      error: errors.source_address,
+    },
+    {
+      label: "Total Distance",
+      name: "total_distance",
+      type: "text",
+      required: false,
+      error: errors.total_distance,
+    },
+  ];
+
+  const field2 = [
+    {
+      label: "Challan Date",
+      name: "challan_date",
+      type: "date",
+      required: true,
+      error: errors.challan_date,
+    },
+    {
+      label: "Destination",
+      name: "destination",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "cities" : `${dbUrl}/api/cities`,
+      displayField: "name",
+      required: true,
+      error: errors.destination,
+    },
+    {
+      label: "Address",
+      name: "destination_address",
+      type: "textarea",
+      required: false,
+      error: errors.destination_address,
+    },
+    {
+      label: "Issuing Branch",
+      name: "issuing_branch",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "branches" : `${dbUrl}/api/branches`,
+      displayField: "name",
+      required: false,
+      error: errors.issuing_branch,
+    },
+  ];
+  const field3 = [
+    {
+      label: "Vehicle Reg No",
+      name: "veh_reg_no",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "vehicles" : `${dbUrl}/api/vehicles`,
+      displayField: "veh_reg_no",
+      required: true,
+      error: errors.veh_reg_no,
+    },
+    {
+      label: "Market Vehicle No.",
+      name: "market_veh_no",
+      type: "text",
+      error: errors.market_veh_no,
+      required: false,
+    },
+    {
+      label: "Driver Name",
+      name: "driver_name",
+      type: "text",
+      required: true,
+      error: errors.driver_name,
+    },
+    {
+      label: "Driver Mobile No.",
+      name: "driver_mobile_no",
+      type: "text",
+      required: true,
+      error: errors.driver_mobile_no,
+    },
+  ];
+  const field4 = [
+    {
+      label: "Agent",
+      name: "agent",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "crm_ledger" : `${dbUrl}/api/crm_ledger`,
+      displayField: "ledger_name",
+      required: true,
+      error: errors.agent,
+    },
+
+    {
+      label: "Freight Memo (Ref No)",
+      name: "freight_memo_ref_no",
+      type: "text",
+      required: false,
+      error: errors.freight_memo_ref_no,
+    },
+    {
+      label: "Driver & Vehicle Remark",
+      name: "remark",
+      type: "textarea",
+      required: false,
+      error: errors.remark,
+    },
+  ];
+
+  const field5 = [
+    {
+      label: "GST Applicable",
+      name: "gst_applicable",
+      type: "select",
+      options: [
+        {
+          value: "Yes",
+          label: "Yes",
+        },
+        {
+          value: "No",
+          label: "No",
+        },
+      ],
+      required: false,
+      error: errors.gst_applicable,
+    },
+    {
+      label: "Round Off",
+      name: "round_off",
+      type: "checkbox",
+      error: errors.round_off,
+      required: false,
+      onChange: (value, name, allData) =>
+        handleRoundOffFlag(value, name, allData, setFormDataState, setErrors),
+    },
+    {
+      label: "GST No (Party)",
+      name: "sundry_pty_gst_no",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "gst_setups" : `${dbUrl}/api/gst_setups`,
+      displayField: "gst_no",
+      error: errors.sundry_pty_gst_no,
+      required: false,
+      onChange: (value, name, allData) =>
+        calculateTaxableTotal(
+          value,
+          name,
+          allData,
+          setFormDataState,
+          setErrors,
+        ),
+    },
+    {
+      label: "GST No (Company)",
+      name: "co_gst_no",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "gst_setups" : `${dbUrl}/api/gst_setups`,
+      displayField: "gst_no",
+      error: errors.co_gst_no,
+      required: false,
+      onChange: (value, name, allData) =>
+        companyGSTChange(value, name, allData, setFormDataState, setErrors),
+    },
+    {
+      label: "Remarks",
+      name: "remark_gst",
+      type: "textarea",
+      required: false,
+      error: errors.remark_gst,
+    },
+    {
+      label: "IRN No",
+      name: "irn_no",
+      type: "text",
+      error: errors.irn_no,
+      required: false,
+    },
+    {
+      label: "Acknowledgement No",
+      name: "ack_no",
+      type: "text",
+      error: errors.ack_no,
+      required: false,
+    },
+    {
+      label: "Acknowledgement Date",
+      name: "ack_dt",
+      type: "date",
+      error: errors.ack_dt,
+      required: false,
+    },
+    {
+      label: "Voucher No (Purchase)",
+      name: "voucher_no_purchase",
+      type: "text",
+      error: errors.voucher_no_purchase,
+      required: false,
+    },
+    {
+      label: "Voucher No (Advance)",
+      name: "voucher_no_advance",
+      type: "text",
+      error: errors.voucher_no_advance,
+      required: false,
+    },
+    {
+      label: "Voucher Date (Advance)",
+      name: "voucher_date_advance",
+      type: "date",
+      error: errors.voucher_date_advance,
+      required: false,
+    },
+  ];
+
+  const field6 = [
+    {
+      label: "Effective Freight Amount",
+      name: "effective_freight_amt",
+      type: "text",
+      error: errors.effective_freight_amt,
+      required: false,
+    },
+    {
+      label: "Rate",
+      name: "rate",
+      type: "text",
+      error: errors.rate,
+      required: false,
+      onChange: (value, name, allData) =>
+        calculateTaxableTotal(
+          value,
+          name,
+          allData,
+          setFormDataState,
+          setErrors,
+        ),
+    },
+    {
+      label: "Transportation Charge(%)(+)",
+      name: "transportation_charges_percentile",
+      type: "text",
+      error: errors.transportation_charges_percentile,
+      required: false,
+      onChange: (value, name, allData) =>
+        handleEffFreightRateChange(
+          value,
+          name,
+          allData,
+          setFormDataState,
+          setErrors,
+        ),
+    },
+    {
+      label: "Transportation Charge(+)",
+      name: "transportation_charges",
+      type: "text",
+      error: errors.transportation_charges,
+      required: false,
+    },
+    {
+      label: `CGST ( ${cgstl} )%`,
+      name: "cgst",
+      type: "number",
+      error: errors.cgst,
+      required: false,
+    },
+    {
+      label: `SGST ( ${sgstl} )`,
+      name: "sgst",
+      type: "number",
+      error: errors.sgst,
+      required: false,
+    },
+    {
+      label: `IGST ( ${igstl} )`,
+      name: "igst",
+      type: "number",
+      error: errors.igst,
+      required: false,
+    },
+    {
+      label: `CESS( ${cessl} )`,
+      name: "cess",
+      type: "number",
+      error: errors.cess,
+      required: false,
+    },
+
+    {
+      label: "Round Off",
+      name: "round_off_amt",
+      type: "text",
+      error: errors.round_off_amt,
+      required: false,
+    },
+    {
+      label: "Total",
+      name: "net_amt",
+      type: "text",
+      error: errors.net_amt,
+      required: false,
+    },
+  ];
+
+  const field7 = [
+    {
+      label: "Profit",
+      name: "profit",
+      type: "text",
+      error: errors.net_amt,
+      required: false,
+    },
+    {
+      label: "Advance By Cash",
+      name: "adv_by_cash",
+      type: "text",
+      error: errors.adv_by_cash,
+      required: false,
+    },
+    {
+      label: "Advance By RTGS/Cheque",
+      name: "adv_by_rtgs",
+      type: "text",
+      error: errors.adv_by_rtgs,
+      required: false,
+    },
+    {
+      label: "Diesel Advance",
+      name: "diesel_amt",
+      type: "text",
+      error: errors.diesel_amt,
+      required: false,
+    },
+    {
+      label: "Due Amount",
+      name: "due_amt",
+      type: "text",
+      error: errors.due_amt,
+      required: false,
+    },
+    {
+      label: "Due Payable At",
+      name: "due_payable_at",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "cities" : `${dbUrl}/api/cities`,
+      displayField: "name",
+      required: false,
+      error: errors.destination,
+    },
+  ];
+  const field8 = [
+    {
+      label: "Bank Name",
+      name: "bank_name",
+      type: "text",
+      required: false,
+      error: errors.bank_name,
+    },
+    {
+      label: "Bank Account Number",
+      name: "bank_ac_no",
+      type: "text",
+      required: false,
+      error: errors.bank_ac_no,
+    },
+  ];
+  const field9 = [
+    {
+      label: "IFSC Code",
+      name: "ifsc_code",
+      type: "text",
+      required: false,
+      error: errors.ifsc_code,
+    },
+    {
+      label: "City",
+      name: "bank_city",
+      type: "text",
+      required: false,
+      error: errors.bank_city,
+    },
+  ];
+
+  const gcDetailsFields = [
+    {
+      label: "GC/LR.No.",
+      name: "gc_lr_no",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "gc_booking" : `${dbUrl}/api/gc_booking`,
+      displayField: "gc_no",
+      onChange: handleGCChange,
+    },
+    {
+      label: "Content",
+      name: "content_text",
+      type: "text",
+    },
+    {
+      label: "Total Wt.",
+      name: "total_wt",
+      type: "text",
+    },
+    {
+      label: "Total Qty",
+      name: "total_qty",
+      type: "text",
+    },
+    {
+      label: "Consigner",
+      name: "consigner",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "crm_ledger" : `${dbUrl}/api/crm_ledger`,
+      displayField: "ledger_name",
+    },
+    {
+      label: "Consignee",
+      name: "consignee",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "crm_ledger" : `${dbUrl}/api/crm_ledger`,
+      displayField: "ledger_name",
+    },
+    {
+      label: "Destination",
+      name: "destination",
+      type: sql ? "sqlsearchSelect" : "searchSelect",
+      url: sql ? "cities" : `${dbUrl}/api/cities`,
+      displayField: "name",
+    },
+    {
+      label: "Income %",
+      name: "income",
+      type: "text",
+    },
+    {
+      label: "GC Freight",
+      name: "gc_freight",
+      type: "text",
+    },
+    {
+      label: "Eff. Freight",
+      name: "eff_freight",
+      type: "text",
+      grandTotal: true,
+      onChange: handleEffFreightChange,
+    },
+  ];
+
+  const relatedRecords = [
+    {
+      table: "vehicle_challan_gc_details",
+      records: gcDetails,
+      key: "vehicle_challan_id",
+      deleteds: deletegcDetails,
+    },
+  ];
+
+  if (loading) {
+    return <Loading />;
+  }
+
+  const onFromDataChange = async (name, value) => {
+    setFormDataState((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    console.log(formDataState);
+    const field = [
+      ...field1,
+      ...field2,
+      ...field3,
+      ...field4,
+      ...field5,
+      ...field6,
+      ...field7,
+      ...field8,
+    ].find((f) => f.name === name);
+    if (!field) return;
+
+    const error = await validateSingleField(field, value, "vehicle_challan");
+    console.log(error);
+    setErrors((prevErrors) => ({ ...prevErrors, [name]: error }));
+  };
+
+  const validateFields = async () => {
+    const allFields = [
+      ...field1,
+      ...field2,
+      ...field3,
+      ...field4,
+      ...field5,
+      ...field6,
+      ...field7,
+      ...field8,
+    ];
+    const newErrors = {};
+    for (const field of allFields) {
+      console.log(formDataState);
+      const value = formDataState[field.name];
+      const error = await validateSingleField(field, value, "vehicle_challan");
+      console.log(error);
+      if (error) newErrors[field.name] = error;
+    }
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const isValid = await validateFields();
+    const isproductValid = gcRef.current?.validate();
+    console.log(isproductValid, isValid);
+    if (!isproductValid || !isValid) return;
+    handleManyAddOrUpdate(formDataState, relatedRecords);
+  };
+
+  const handleKeyPress = (e) => {
+    handleKeyDown(e);
+  };
+
+  return (
+    <div
+      className="w-full h-[90vh] bg-gray-50 dark:bg-gray-950  p-4 rounded-xl shadow mx-auto"
+      onKeyDown={handleKeyPress}
+    >
+      <BackButton formDataState={formDataState} dbUrl={dbUrl} />
+      {toggleForm ? (
+        <div className="fixed overflow-hidden inset-0 bg-gray-300 bg-opacity-50 z-50 flex justify-left items-left">
+          <div className="bg-gray-50 dark:bg-gray-950  w-full md:w-1/3 lg:w-1/4 h-max relative m-auto p-4 rounded-md shadow">
+            <h1 className="text-lg bg-gray-200 flex justify-between font-bold  my-2  p-2 text-start">
+              GC Booking
+            </h1>
+            <Link
+              to={`/gc_booking`}
+              className="text-red-500 absolute bg-gray-50 dark:bg-gray-950  rounded-full p-1 -top-2 -right-2 "
+            >
+              <IoMdClose />
+            </Link>
+            <SQLSercarhField
+              label="Frieght Name"
+              value={invoiceDet[0].freight_name}
+              onChange={(e) => {
+                setInvoiceDet((prev) => {
+                  const updated = [...prev];
+                  updated[0] = {
+                    ...updated[0],
+                    freight_name: e,
+                  };
+                  return updated;
+                });
+              }}
+              url={`freight_receivable`}
+              displayField="frt_name"
+            />
+            <button
+              className="px-3 bg-indigo-600 mt-4 rounded-md py-1 text-white "
+              onClick={() => handleFright(invoiceDet[0].freight_name)}
+            >
+              Add
+            </button>
+          </div>
+        </div>
+      ) : null}
+      <div className="lg:w-full h-[80vh] overflow-y-auto scrollable lg:mx-auto lg:border rounded-md md:p-4">
+        <h1 className="mb-4 text-xl font-bold px-2 py-2 text-start">
+          Vehicle Challan - Booking
+        </h1>
+        <form className="w-full  gap-4">
+          <div className="col-span-full">
+            <h3 className="font-bold  bg-gray-100 p-2">
+              Vehicle Challan Details
+            </h3>
+          </div>
+          <div className="w-full grid grid-cols-1 mt-4 md:grid-cols-2  gap-4">
+            <div className="">
+              <UpgraderForm
+                fields={field1}
+                onChange={onFromDataChange}
+                initialData={formDataState}
+                grid="grid gap-3 grid-cols-1"
+              />
+            </div>
+            <div className="">
+              <UpgraderForm
+                fields={field2}
+                onChange={onFromDataChange}
+                initialData={formDataState}
+                grid="grid gap-3 grid-cols-1"
+              />
+            </div>
+          </div>
+          <div className="w-full mt-4">
+            <div className="col-span-full">
+              <h3 className="font-bold  bg-gray-100 p-2">
+                Vehicle and Driver Detail
+              </h3>
+            </div>
+            <div className="w-full grid grid-cols-1 mt-4 md:grid-cols-2  gap-4">
+              <div className="">
+                <UpgraderForm
+                  fields={field3}
+                  onChange={onFromDataChange}
+                  initialData={formDataState}
+                  grid="grid gap-3 grid-cols-1"
+                />
+              </div>
+              <div className="">
+                <UpgraderForm
+                  fields={field4}
+                  onChange={onFromDataChange}
+                  initialData={formDataState}
+                  grid="grid gap-3 grid-cols-1"
+                />
+              </div>
+            </div>
+          </div>
+          <div className="w-full mt-4">
+            <ArrayForm
+              ref={gcRef}
+              data={gcDetails}
+              setDeletedIds={setDeleteGcDetails}
+              onChange={setGcDetails}
+              fields={gcDetailsFields}
+              errors={gcDetailsErrors}
+              setErrors={setGcDetailsErrors}
+              viewType="input"
+            />
+          </div>
+          <div className="w-full mt-4">
+            <div className="col-span-full">
+              <h3 className="font-bold  bg-gray-100 p-2">
+                Accounting Vouchers
+              </h3>
+            </div>
+            <div className="w-full grid grid-cols-1 mt-4 md:grid-cols-3  gap-4">
+              <div className="">
+                <UpgraderForm
+                  fields={field5}
+                  onChange={onFromDataChange}
+                  initialData={formDataState}
+                  grid="grid gap-3 grid-cols-1"
+                />
+              </div>
+              <div className="">
+                <UpgraderForm
+                  fields={field6}
+                  onChange={onFromDataChange}
+                  initialData={formDataState}
+                  grid="grid gap-3 grid-cols-1"
+                />
+              </div>
+              <div className="">
+                <UpgraderForm
+                  fields={field7}
+                  onChange={onFromDataChange}
+                  initialData={formDataState}
+                  grid="grid gap-3 grid-cols-1"
+                />
+              </div>
+            </div>
+          </div>
+          <div className="w-full mt-4">
+            <div className="col-span-full">
+              <h3 className="font-bold  bg-gray-100 p-2">Bank Details</h3>
+            </div>
+            <div className="w-full grid grid-cols-1 mt-4 md:grid-cols-2  gap-4">
+              <div className="">
+                <UpgraderForm
+                  fields={field8}
+                  onChange={onFromDataChange}
+                  initialData={formDataState}
+                  grid="grid gap-3 grid-cols-1"
+                />
+              </div>
+              <div className="">
+                <UpgraderForm
+                  fields={field9}
+                  onChange={onFromDataChange}
+                  initialData={formDataState}
+                  grid="grid gap-3 grid-cols-1"
+                />
+              </div>
+            </div>
+          </div>
+          <div className="col-span-full">
+            <button
+              type="submit"
+              onClick={handleSubmit}
+              className="my-3 bg-indigo-600  text-white py-2 px-4 rounded-md"
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default VehicleChallanAction;
 
 
 
