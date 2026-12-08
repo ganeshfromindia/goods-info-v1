@@ -21,13 +21,21 @@ cd ios && pod install && cd ..
 
 internal testing
 
+https://play.google.com/console/u/0/developers/4668182613351099201/app/4975910257697331635/publishing
+
+
 ngrok http 5000
 https://8gwifi.org/rsasignverifyfunctions.jsp
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npm start -- --reset-cache
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npx react-native run-android 
-set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npx expo start 
+set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.4 && npx expo start 
 https://me.developers.google.com/u/107201325528489368008
 
+tguh9e5p1glp		
+Gigbgb@75	
+bcq3mc#QEMdT	
+21		
+107.180.119.156		
 
 
 api-infoportal-backend-15zr.onrender.com

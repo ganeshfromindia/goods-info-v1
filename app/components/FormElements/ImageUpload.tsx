@@ -1,6 +1,14 @@
 import React, { useRef, useState, useEffect, memo } from "react";
 
-import { StyleSheet, View, Image, Text, Alert, Platform } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Image,
+  Text,
+  Alert,
+  Platform,
+  Linking,
+} from "react-native";
 
 import globalStyle from "@/assets/css/style";
 import ButtonComp from "./Button";
@@ -13,6 +21,7 @@ import { Colors } from "@/constants/Colors";
 import IconButton from "@/app/components/ui/IconButton";
 import Modal from "../UIElements/Modal";
 import { useWindowDimensions } from "react-native";
+import WebView from "react-native-webview";
 
 const ImageUpload: any = memo((props: any) => {
   const { height } = useWindowDimensions();
@@ -125,9 +134,20 @@ const ImageUpload: any = memo((props: any) => {
     setDocCategory(documentCat);
   };
 
-  const handleClose = () => {
+  const handleClose = async () => {
     setOpen(false);
   };
+
+  const loadDocPDF = async (doc: any) => {
+    const supported = await Linking.canOpenURL(previewUrl);
+
+    if (supported) {
+      await Linking.openURL(previewUrl);
+    } else {
+      Alert.alert(`No pdf app found`);
+    }
+  };
+
   return (
     <React.Fragment>
       <View style={globalStyle.formControl}>
@@ -148,7 +168,7 @@ const ImageUpload: any = memo((props: any) => {
                     icon="document-outline"
                     size={20}
                     color={colorIcon}
-                    onPress={($event: any) => {}}
+                    onPress={($event: any) => loadDocPDF(previewUrl)}
                   />
                 ) : docType == "image" ? (
                   <IconButton
@@ -234,6 +254,9 @@ ImageUpload.displayName = "ImageUpload";
 export default ImageUpload;
 
 const styles = StyleSheet.create({
+  webview: {
+    flex: 1,
+  },
   center: {
     justifyContent: "center",
     alignItems: "center",

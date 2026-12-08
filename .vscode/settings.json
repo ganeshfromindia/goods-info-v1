@@ -14,5 +14,6 @@
     "setisdownloaded",
     "splited",
     "Titlea"
-  ]
+  ],
+   "editor.defaultFormatter": "esbenp.prettier-vscode"
 }
