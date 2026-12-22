@@ -36,7 +36,7 @@ const Product = ({
 }) => {
   const colorIcon = useThemeColor(
     { light: Colors.light.tint, dark: Colors.light.tint },
-    "text"
+    "text",
   );
   const FileExts = [
     "jpg",
@@ -95,7 +95,7 @@ const Product = ({
       if (productdata.pharmacopoeias.length > 0) {
         let jsonParsedpharmacopoeias = JSON.parse(productdata.pharmacopoeias);
         let pharmacopoeiasValue = jsonParsedpharmacopoeias.map(
-          (data: any) => data.value
+          (data: any) => data.value,
         );
         setPharmacopoeiaData(pharmacopoeiasValue);
       }
@@ -140,13 +140,13 @@ const Product = ({
         "Manufacturers/" +
           auth.userName +
           "/Products/" +
-          renameProduct(formState.inputs.title.value)
+          renameProduct(formState.inputs.title.value),
       );
       let derivedDMF = optionsDMF.filter((data: any) =>
-        dmfData.includes(data.value)
+        dmfData.includes(data.value),
       );
       let derivedPharmacopoeias = optionsPharamacopoeia.filter((data: any) =>
-        pharmacopoeiaData.includes(data.value)
+        pharmacopoeiaData.includes(data.value),
       );
 
       formData.append("title", formState.inputs.title.value);
@@ -170,7 +170,7 @@ const Product = ({
           {
             Authorization: "Bearer " + auth.token,
             Accept: "application/json",
-          }
+          },
         );
         setPageData((prev: any) => responseData.product);
       } else {
@@ -181,7 +181,7 @@ const Product = ({
           formData,
           {
             Authorization: "Bearer " + auth.token,
-          }
+          },
         );
         setPageData(responseData.product);
       }
@@ -203,7 +203,7 @@ const Product = ({
       `${process.env.EXPO_PUBLIC_API_URL}/${data}`,
       downloadPath + fileName,
       {},
-      downloadCallback
+      downloadCallback,
     );
 
     try {
@@ -233,7 +233,7 @@ const Product = ({
         await StorageAccessFramework.createFileAsync(
           permissions.directoryUri,
           fileName,
-          type
+          type,
         )
           .then(async (uri) => {
             const bracketPart = extractTextBetweenBrackets(uri);
@@ -332,18 +332,18 @@ const Product = ({
       },
       impurities: {
         value: null,
-        isValid: true,
+        isValid: false,
       },
       refStandards: {
         value: null,
-        isValid: true,
+        isValid: false,
       },
       pharmacopoeias: {
         value: null,
         isValid: true,
       },
     },
-    null
+    null,
   );
 
   return (
@@ -383,7 +383,7 @@ const Product = ({
               id="price"
               element="input"
               label="Price"
-              validators={[VALIDATOR_REQUIRE(), VALIDATOR_REQUIRE()]}
+              validators={[VALIDATOR_REQUIRE()]}
               errorText="Please enter a price."
               onInput={inputHandler}
               initialValue={pageData && pageData.price}
@@ -550,18 +550,17 @@ const Product = ({
             <Input
               id="impurities"
               element="textarea"
-              label="Impurities"
-              validators={[VALIDATOR_MINLENGTH(5)]}
-              errorText="Please enter Impurities separated by comma."
+              label="Impurities (Separated by comma)"
+              validators={[]}
+              placeholder="Please enter Impurities separated by comma."
               onInput={inputHandler}
               initialValue={pageData && pageData.impurities}
             />
             <Input
               id="refStandards"
               element="textarea"
-              label="Reference Standards"
-              validators={[VALIDATOR_MINLENGTH(5)]}
-              errorText="Please enter Reference Standards separated by comma."
+              label="Reference Standards (Separated by comma)"
+              validators={[]}
               onInput={inputHandler}
               initialValue={pageData && pageData.refStandards}
             />

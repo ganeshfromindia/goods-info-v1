@@ -29,17 +29,12 @@
       "intentFilters": [
         {
           "autoVerify": true,
-          "action": [
-            "MAIN",
-            "DOWNLOAD_COMPLETE"
-          ],
+          "action": ["MAIN", "DOWNLOAD_COMPLETE"],
           "data": {
             "scheme": "https",
             "host": "*.example.com"
           },
-          "category": [
-            "LAUNCHER"
-          ]
+          "category": ["LAUNCHER"]
         }
       ],
       "adaptiveIcon": {
@@ -86,9 +81,7 @@
       [
         "expo-font",
         {
-          "fonts": [
-            "./assets/fonts/Work_Sans/static/WorkSans-Regular.ttf"
-          ]
+          "fonts": ["./assets/fonts/Work_Sans/static/WorkSans-Regular.ttf"]
         }
       ],
       "expo-secure-store"

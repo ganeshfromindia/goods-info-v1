@@ -29,6 +29,9 @@ https://8gwifi.org/rsasignverifyfunctions.jsp
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npm start -- --reset-cache
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npx react-native run-android 
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.4 && npx expo start 
+set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.6 && npx expo start
+set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.7 && npx expo start
+set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.11 && npx expo start
 https://me.developers.google.com/u/107201325528489368008
 
 tguh9e5p1glp		
