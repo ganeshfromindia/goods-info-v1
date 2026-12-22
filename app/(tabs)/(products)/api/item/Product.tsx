@@ -319,7 +319,7 @@ const Product = ({
         isValid: true,
       },
       cep: {
-        value: "",
+        value: null,
         isValid: true,
       },
       qos: {
@@ -494,7 +494,7 @@ const Product = ({
                   id="cep"
                   onInput={inputHandler}
                   // errorText="Please provide a Certificate of Suitability."
-                  data={(pageData && pageData.cep) || ""}
+                  data={(pageData && pageData.cep) || null}
                 />
               </View>
               <View style={{ flexGrow: 1, alignItems: "center" }}>

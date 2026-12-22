@@ -55,6 +55,7 @@ const ImageUpload: any = memo((props: any) => {
   }, []);
 
   const pickDocHandler: any = async () => {
+    console.log("pickDocHandler");
     // let fileIsValid = isValid;
     let fileIsValid;
     fileIsValid = false;
@@ -75,7 +76,7 @@ const ImageUpload: any = memo((props: any) => {
       // type: "text/csv" // .csv
       copyToCacheDirectory: false,
     }).then((response: any) => {
-      if (!response.cancelled) {
+      if (!response.canceled) {
         let { name, size, uri } = response.assets[0];
         // if (Platform.OS === "android" && uri === "/") {
         //   uri = `file://${uri}`;
@@ -111,16 +112,16 @@ const ImageUpload: any = memo((props: any) => {
         fileIsValid = true;
         props.onInput(props.id, fileUpload, fileIsValid, true);
       } else {
-        Alert.alert("Something went wrong", "Please try again", [
-          {
-            text: "OK",
-            onPress: () => {
-              return false;
-            },
-          },
-        ]);
+        // Alert.alert("Something went wrong", "Please try again", [
+        //   {
+        //     text: "OK",
+        //     onPress: () => {
+        //       return false;
+        //     },
+        //   },
+        // ]);
         setIsValid(false);
-        setPreviewUrl(null);
+        setPreviewUrl("");
         fileIsValid = false;
       }
     });
