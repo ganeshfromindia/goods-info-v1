@@ -27,7 +27,7 @@ https://play.google.com/console/u/0/developers/4668182613351099201/app/497591025
 ngrok http 5000
 https://8gwifi.org/rsasignverifyfunctions.jsp
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npm start -- --reset-cache
-set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npx react-native run-android 
+set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.5 && npx react-native run-android  
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.4 && npx expo start 
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.6 && npx expo start
 set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.1.7 && npx expo start
