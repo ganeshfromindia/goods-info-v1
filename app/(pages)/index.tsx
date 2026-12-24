@@ -34,6 +34,7 @@ function AuthenticatedStack() {
   const auth = useContext(AuthContext);
   const router = useRouter();
   const navigation = useNavigation();
+  // router.navigate("/categories");
   useFocusEffect(() => {
     if (auth && auth.token) {
       navigation.dispatch(
@@ -57,8 +58,9 @@ function AuthenticatedStack() {
 }
 
 function Navigation() {
-  const [storedData, setStoredData] = useState<any | null>(null);
-
+  let result: any = null;
+  const router = useRouter();
+  let auth = useContext(AuthContext);
   useEffect(() => {
     async function load() {
       const initialUserData: any = {
@@ -69,20 +71,35 @@ function Navigation() {
         mobileNo: null,
         role: null,
         image: null,
+        isLoggedIn: null,
         expiration: null,
       };
-      const result =
-        (await SecureStore.getItemAsync("userData")) || initialUserData;
-      setStoredData(result);
+      result = (await SecureStore.getItemAsync("userData")) || initialUserData;
+      let data = JSON.parse(result);
+      if (data && data.isLoggedIn) {
+        auth.login(
+          data.userId,
+          data.token,
+          data.name,
+          data.mobileNo,
+          data.role,
+          data.email,
+          data.image,
+          true,
+          new Date(data.expiration),
+        );
+        if (data.role == "Manufacturer" || data.role == "Trader") {
+          router.replace("/(pages)/categories");
+        } else if (data.role == "Admin") {
+          router.replace("/(tabs)/(dashboard)/admin/dashboardAdminScreen");
+        }
+      } else {
+        router.replace("/authScreen");
+      }
     }
     load();
   }, []);
-
-  if (storedData && storedData.token) {
-    return <AuthenticatedStack />;
-  } else {
-    return <AuthStack />;
-  }
+  return null;
 }
 
 function Root(): any {

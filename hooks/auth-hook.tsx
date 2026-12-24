@@ -71,6 +71,7 @@ const useAuth = () => {
             role: role,
             email: email,
             image: image,
+            isLoggedIn: isLoggedIn,
           }),
         );
       } catch (err) {

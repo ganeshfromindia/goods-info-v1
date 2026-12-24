@@ -83,7 +83,7 @@ const ProductsList = () => {
     "text",
   );
   let dmfHTML: any;
-  const [numberOfItemsPerPageListP] = useState([1, 2, 4]);
+  const [numberOfItemsPerPageListP] = useState([10, 20, 40]);
   const [itemsPerPageP, onItemsPerPageChangeP] = useState(
     numberOfItemsPerPageListP[0],
   );
@@ -209,6 +209,7 @@ const ProductsList = () => {
           });
           setLoadedProducts(response.products);
           setTotalRowsP(response.total);
+          // setSearchTerm("    ");
         } catch (err) {
           console.log(err);
         }
@@ -284,7 +285,6 @@ const ProductsList = () => {
   useFocusEffect(
     useCallback(() => {
       setSearchTerm("");
-      console.log("Screen is focused", searchTerm);
       // Fetch data or perform initialization logic when the screen is focused
       if (auth.userId && auth.role == "Manufacturer") {
         fetchManufacturerDashboardData();
@@ -428,50 +428,50 @@ const ProductsList = () => {
     );
   }
 
-  if (loadedProducts?.length === 0 && auth.role === "Manufacturer") {
-    return (
-      <React.Fragment>
-        {error && <ErrorModal error={error} onClear={clearError} />}
-        {isLoading && <LoadingSpinner asOverlay />}
-        <View style={globalStyle.center}>
-          <Card style={styles.cardProduct}>
-            <ThemedText>No products found</ThemedText>
-            <ButtonComp
-              type="button"
-              onClick={($event: any) => handleOpen(primaryProductData, $event)}
-              normal={true}
-              buttonfont={true}
-              maxwidth={true}
-              title="Add Product"
-            ></ButtonComp>
-            <Modal
-              show={open}
-              onCancel={handleClose}
-              header="Add Product"
-              contentClass="place-item__modal-content"
-              footerClass="place-item__modal-actions abc"
-              footer={
-                <ButtonComp
-                  onClick={handleClose}
-                  normal={true}
-                  buttonfont={true}
-                  maxwidth={true}
-                  title="CLOSE"
-                ></ButtonComp>
-              }
-            >
-              <View>
-                <Product
-                  productdata={productData}
-                  handleClose={handleClose}
-                ></Product>
-              </View>
-            </Modal>
-          </Card>
-        </View>
-      </React.Fragment>
-    );
-  }
+  // if (loadedProducts?.length === 0 && auth.role === "Manufacturer") {
+  //   return (
+  //     <React.Fragment>
+  //       {error && <ErrorModal error={error} onClear={clearError} />}
+  //       {isLoading && <LoadingSpinner asOverlay />}
+  //       <View style={globalStyle.center}>
+  //         <Card style={styles.cardProduct}>
+  //           <ThemedText>No products found</ThemedText>
+  //           <ButtonComp
+  //             type="button"
+  //             onClick={($event: any) => handleOpen(primaryProductData, $event)}
+  //             normal={true}
+  //             buttonfont={true}
+  //             maxwidth={true}
+  //             title="Add Product"
+  //           ></ButtonComp>
+  //           <Modal
+  //             show={open}
+  //             onCancel={handleClose}
+  //             header="Add Product"
+  //             contentClass="place-item__modal-content"
+  //             footerClass="place-item__modal-actions abc"
+  //             footer={
+  //               <ButtonComp
+  //                 onClick={handleClose}
+  //                 normal={true}
+  //                 buttonfont={true}
+  //                 maxwidth={true}
+  //                 title="CLOSE"
+  //               ></ButtonComp>
+  //             }
+  //           >
+  //             <View>
+  //               <Product
+  //                 productdata={productData}
+  //                 handleClose={handleClose}
+  //               ></Product>
+  //             </View>
+  //           </Modal>
+  //         </Card>
+  //       </View>
+  //     </React.Fragment>
+  //   );
+  // }
   if (!allowViewProduct && auth.role == "Trader") {
     return (
       <React.Fragment>

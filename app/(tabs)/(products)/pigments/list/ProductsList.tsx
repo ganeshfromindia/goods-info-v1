@@ -393,50 +393,50 @@ const ProductsList = () => {
     );
   }
 
-  if (loadedProducts?.length === 0 && auth.role === "Manufacturer") {
-    return (
-      <React.Fragment>
-        {error && <ErrorModal error={error} onClear={clearError} />}
-        {isLoading && <LoadingSpinner asOverlay />}
-        <View style={globalStyle.center}>
-          <Card style={styles.cardProduct}>
-            <ThemedText>No products found</ThemedText>
-            <ButtonComp
-              type="button"
-              onClick={($event: any) => handleOpen(primaryProductData, $event)}
-              normal={true}
-              buttonfont={true}
-              maxwidth={true}
-              title="Add Product"
-            ></ButtonComp>
-            <Modal
-              show={open}
-              onCancel={handleClose}
-              header="Add Product"
-              contentClass="place-item__modal-content"
-              footerClass="place-item__modal-actions abc"
-              footer={
-                <ButtonComp
-                  onClick={handleClose}
-                  normal={true}
-                  buttonfont={true}
-                  maxwidth={true}
-                  title="CLOSE"
-                ></ButtonComp>
-              }
-            >
-              <View>
-                <Product
-                  productdata={productData}
-                  handleClose={handleClose}
-                ></Product>
-              </View>
-            </Modal>
-          </Card>
-        </View>
-      </React.Fragment>
-    );
-  }
+  // if (loadedProducts?.length === 0 && auth.role === "Manufacturer") {
+  //   return (
+  //     <React.Fragment>
+  //       {error && <ErrorModal error={error} onClear={clearError} />}
+  //       {isLoading && <LoadingSpinner asOverlay />}
+  //       <View style={globalStyle.center}>
+  //         <Card style={styles.cardProduct}>
+  //           <ThemedText>No products found</ThemedText>
+  //           <ButtonComp
+  //             type="button"
+  //             onClick={($event: any) => handleOpen(primaryProductData, $event)}
+  //             normal={true}
+  //             buttonfont={true}
+  //             maxwidth={true}
+  //             title="Add Product"
+  //           ></ButtonComp>
+  //           <Modal
+  //             show={open}
+  //             onCancel={handleClose}
+  //             header="Add Product"
+  //             contentClass="place-item__modal-content"
+  //             footerClass="place-item__modal-actions abc"
+  //             footer={
+  //               <ButtonComp
+  //                 onClick={handleClose}
+  //                 normal={true}
+  //                 buttonfont={true}
+  //                 maxwidth={true}
+  //                 title="CLOSE"
+  //               ></ButtonComp>
+  //             }
+  //           >
+  //             <View>
+  //               <Product
+  //                 productdata={productData}
+  //                 handleClose={handleClose}
+  //               ></Product>
+  //             </View>
+  //           </Modal>
+  //         </Card>
+  //       </View>
+  //     </React.Fragment>
+  //   );
+  // }
   if (!allowViewProduct && auth.role == "Trader") {
     return (
       <React.Fragment>

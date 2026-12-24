@@ -1,6 +1,5 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
 
-
 import Card from "../UIElements/Card";
 import Input from "../FormElements/Input";
 import ErrorModal from "../UIElements/ErrorModal";
@@ -23,7 +22,7 @@ import {
   Alert,
   Button,
   KeyboardAvoidingView,
-  Platform
+  Platform,
 } from "react-native";
 import ButtonComp from "../FormElements/Button";
 import { AuthContext } from "@/store/auth-context";
@@ -282,23 +281,22 @@ const AuthForm = () => {
       {isLoading && <LoadingSpinner asOverlay />}
       {!isLoading && (
         <View>
-            {/* <Card > */}
-            {/* <View style={styles.authenticationContainer}> */}
-                  {/* <ScrollView
+          {/* <Card > */}
+          {/* <View style={styles.authenticationContainer}> */}
+          {/* <ScrollView
                     contentContainerStyle={{
                       // minHeight: scrollViewMinHeight,
                      
                       flexGrow: 1,
                     }}
                   > */}
-              <Card >
-                  <KeyboardAvoidingView
-                  keyboardVerticalOffset={30}
-                  behavior="padding" 
-        >
-          <ScrollView>
-          
-              {/* <View style={[styles.authentication]}> */}
+          <Card>
+            <KeyboardAvoidingView
+              keyboardVerticalOffset={30}
+              behavior="padding"
+            >
+              <ScrollView>
+                {/* <View style={[styles.authentication]}> */}
                 <View style={styles.authenticationForm}>
                   <Text
                     style={[
@@ -309,7 +307,7 @@ const AuthForm = () => {
                     {/* {isLoginMode ? "Login here" : "Please SignUp"} */}
                     Login here
                   </Text>
-                 
+
                   {!isLoginMode && (
                     <Input
                       element="input"
@@ -344,8 +342,7 @@ const AuthForm = () => {
                     authLabel={true}
                     authGeneral={true}
                   />
-                 
-          
+
                   {!aadhaarField && (
                     <Input
                       element="input"
@@ -359,11 +356,9 @@ const AuthForm = () => {
                       authLabel={true}
                       authGeneral={true}
                       secure={true}
-                     
                     />
                   )}
-                 
-                      
+
                   {aadhaarField && (
                     <Input
                       key={"aadhaar"}
@@ -470,12 +465,12 @@ const AuthForm = () => {
                     title={`Switch To ${isLoginMode ? "Sign Up" : "Login"}`}
                   ></ButtonComp>
                 </View> */}
-                </ScrollView>
-                </KeyboardAvoidingView>
-              </Card>
-                        {/* </ScrollView>  */}
-            {/* </View> */}
-            {/* <View style={globalStyle.rowContainer}>
+              </ScrollView>
+            </KeyboardAvoidingView>
+          </Card>
+          {/* </ScrollView>  */}
+          {/* </View> */}
+          {/* <View style={globalStyle.rowContainer}>
               <View style={globalStyle.autoFlex}>
                 <ButtonComp href={"https://picjumbo.com/author/viktorhanacek/"}>
                   Photo by Viktor Hanacek
@@ -615,6 +610,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
 });

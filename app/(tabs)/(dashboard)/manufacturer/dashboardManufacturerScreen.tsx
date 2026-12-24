@@ -7,7 +7,14 @@ import { VALIDATOR_REQUIRE } from "@/util/validators";
 import useForm from "@/hooks/form-hook";
 import useHttpClient from "@/hooks/http-hook";
 import { AuthContext } from "@/store/auth-context";
-import { BackHandler, Text, View, Alert } from "react-native";
+import {
+  BackHandler,
+  Text,
+  View,
+  Alert,
+  KeyboardAvoidingView,
+  ScrollView,
+} from "react-native";
 import s from "@/assets/css/style";
 
 import Card from "../../../components/UIElements/Card";
@@ -16,30 +23,34 @@ import globalStyle from "@/assets/css/style";
 import { useLocalSearchParams, router } from "expo-router";
 
 const DashboardManufacturerScreen = (props: any) => {
-   useEffect(() => {
-          const onBackPress = () => {
-            if (router.canGoBack()) { // Check if there's a screen to go back to in the current stack
-              router.back();
-              return true; // Prevent default back button behavior (app exit)
-            } else {
-              // Optionally, prompt the user before exiting
-              Alert.alert(
-                'Exit App',
-                'Do you want to exit?',
-                [
-                  { text: 'Cancel', onPress: () => null, style: 'cancel' },
-                  { text: 'Exit', onPress: () => BackHandler.exitApp() },
-                ],
-                { cancelable: false }
-              );
-              return true; // Still prevent default back button behavior here to handle the alert
-            }
-          };
-    
-          const backHandler = BackHandler.addEventListener('hardwareBackPress', onBackPress);
-    
-          return () => backHandler.remove();
-        }, []);
+  useEffect(() => {
+    const onBackPress = () => {
+      if (router.canGoBack()) {
+        // Check if there's a screen to go back to in the current stack
+        router.back();
+        return true; // Prevent default back button behavior (app exit)
+      } else {
+        // Optionally, prompt the user before exiting
+        Alert.alert(
+          "Exit App",
+          "Do you want to exit?",
+          [
+            { text: "Cancel", onPress: () => null, style: "cancel" },
+            { text: "Exit", onPress: () => BackHandler.exitApp() },
+          ],
+          { cancelable: false },
+        );
+        return true; // Still prevent default back button behavior here to handle the alert
+      }
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      onBackPress,
+    );
+
+    return () => backHandler.remove();
+  }, []);
   const [manufacturerData, setManufacturerData] = useState<any>();
   const auth = useContext(AuthContext);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
@@ -61,7 +72,7 @@ const DashboardManufacturerScreen = (props: any) => {
           {
             Authorization: "Bearer " + auth.token,
             "Content-Type": "application/json",
-          }
+          },
         ).then((data: any) => {
           setManufacturerData(data.manufacturer);
         });
@@ -73,7 +84,7 @@ const DashboardManufacturerScreen = (props: any) => {
           {
             Authorization: "Bearer " + auth.token,
             "Content-Type": "application/json",
-          }
+          },
         ).then((data: any) => {
           setManufacturerData(data.manufacturer);
         });
@@ -90,7 +101,7 @@ const DashboardManufacturerScreen = (props: any) => {
           null,
           {
             Authorization: "Bearer " + auth.token,
-          }
+          },
         );
         if (response.manufacturer) {
           setManufacturerData(response.manufacturer[0]);
@@ -102,7 +113,7 @@ const DashboardManufacturerScreen = (props: any) => {
   useFocusEffect(
     useCallback(() => {
       fetchManufacturerDashboardData();
-    }, [])
+    }, []),
   );
 
   const [formState, inputHandler] = useForm(
@@ -124,7 +135,7 @@ const DashboardManufacturerScreen = (props: any) => {
         isValid: true,
       },
     },
-    null
+    null,
   );
 
   return (
@@ -134,57 +145,73 @@ const DashboardManufacturerScreen = (props: any) => {
       {!isLoading && (
         <Card cardProduct center>
           <View style={[s.placeForm, { padding: 12 }]}>
-            <Input
-              id="title"
-              element="input"
-              type="text"
-              label="Title"
-              validators={[VALIDATOR_REQUIRE()]}
-              errorText="Please enter a valid title."
-              onInput={inputHandler}
-              initialValue={manufacturerData && manufacturerData.title}
-            />
-            <Input
-              id="description"
-              element="textarea"
-              label="Description"
-              validators={[VALIDATOR_REQUIRE()]}
-              errorText="Please enter a description."
-              onInput={inputHandler}
-              initialValue={manufacturerData && manufacturerData.description}
-            />
-            <Input
-              id="address"
-              element="textarea"
-              label="Address"
-              errorText="Please enter a address."
-              onInput={inputHandler}
-              validators={[VALIDATOR_REQUIRE()]}
-              initialValue={manufacturerData && manufacturerData.address}
-            />
-            <Text style={[globalStyle.labelNormal, globalStyle.defaultFont]}>
-              Please enter Aadhaar number needed in case of forgot password
-            </Text>
-            <Input
-              key={manufacturerData && manufacturerData.aadhaar + "aadhaar"}
-              id="aadhaar"
-              element="aadhaar"
-              label="Aadhaar"
-              errorText="Please enter a aadhaar."
-              onInput={inputHandler}
-              validators={[VALIDATOR_REQUIRE()]}
-              initialValue={manufacturerData && manufacturerData.aadhaar}
-            />
+            <KeyboardAvoidingView
+              keyboardVerticalOffset={60}
+              behavior="padding"
+            >
+              <ScrollView>
+                <View style={{ flex: 1, width: "100%" }}>
+                  <Input
+                    id="title"
+                    element="input"
+                    type="text"
+                    label="Title"
+                    validators={[VALIDATOR_REQUIRE()]}
+                    errorText="Please enter a valid title."
+                    onInput={inputHandler}
+                    initialValue={manufacturerData && manufacturerData.title}
+                  />
+                  <Input
+                    id="description"
+                    element="textarea"
+                    label="Description"
+                    validators={[VALIDATOR_REQUIRE()]}
+                    errorText="Please enter a description."
+                    onInput={inputHandler}
+                    initialValue={
+                      manufacturerData && manufacturerData.description
+                    }
+                  />
+                  <Input
+                    id="address"
+                    element="textarea"
+                    label="Address"
+                    errorText="Please enter a address."
+                    onInput={inputHandler}
+                    validators={[VALIDATOR_REQUIRE()]}
+                    initialValue={manufacturerData && manufacturerData.address}
+                  />
+                  <Text
+                    style={[globalStyle.labelNormal, globalStyle.defaultFont]}
+                  >
+                    Please enter Aadhaar number needed in case of forgot
+                    password
+                  </Text>
+                  <Input
+                    key={
+                      manufacturerData && manufacturerData.aadhaar + "aadhaar"
+                    }
+                    id="aadhaar"
+                    element="aadhaar"
+                    label="Aadhaar"
+                    errorText="Please enter a aadhaar."
+                    onInput={inputHandler}
+                    validators={[VALIDATOR_REQUIRE()]}
+                    initialValue={manufacturerData && manufacturerData.aadhaar}
+                  />
 
-            <View style={s.height25}></View>
-            <ButtonComp
-              onClick={manufacturerDashboardSubmitHandler}
-              normal={true}
-              buttonfont={true}
-              maxwidth={true}
-              disabled={!formState.isValid}
-              title="SAVE"
-            ></ButtonComp>
+                  <View style={s.height25}></View>
+                  <ButtonComp
+                    onClick={manufacturerDashboardSubmitHandler}
+                    normal={true}
+                    buttonfont={true}
+                    maxwidth={true}
+                    disabled={!formState.isValid}
+                    title="SAVE"
+                  ></ButtonComp>
+                </View>
+              </ScrollView>
+            </KeyboardAvoidingView>
           </View>
         </Card>
       )}
