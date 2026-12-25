@@ -25,6 +25,8 @@ https://play.google.com/console/u/0/developers/4668182613351099201/app/497591025
 
 https://play.google.com/console/u/0/developers/4668182613351099201/app/4975910257697331635/publishing   
 
+https://play.google.com/console/u/0/developers/4668182613351099201/app/4975910257697331635/publishing 20 v
+
 
 ngrok http 5000
 https://8gwifi.org/rsasignverifyfunctions.jsp

@@ -29,7 +29,7 @@ interface UserDataType {
     email: string | null,
     image: string | null,
     isLoggedIn: boolean | null,
-    expirationDate: any | null
+    expirationDate: any | null,
   ) => void;
   logout: () => void;
   image: string | any;

@@ -74,8 +74,9 @@ function Navigation() {
         isLoggedIn: null,
         expiration: null,
       };
-      result = (await SecureStore.getItemAsync("userData")) || initialUserData;
-      let data = JSON.parse(result);
+      result = await SecureStore.getItemAsync("userData");
+      let data = JSON.parse(result) || initialUserData;
+
       if (data && data.isLoggedIn) {
         auth.login(
           data.userId,

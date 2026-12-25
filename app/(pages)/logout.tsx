@@ -11,7 +11,7 @@ const LogoutButton = () => {
   const handleLogout = async () => {
     try {
       await AsyncStorage.removeItem("userData");
-      auth.login(null, null, null, null, null, null, null, true, new Date());
+      auth.login(null, null, null, null, null, null, null, false, new Date());
       router.replace("/authScreen");
     } catch (error) {
       Alert.alert("Error", "Failed to logout");
@@ -36,7 +36,7 @@ const LogoutButton = () => {
               onPress: handleLogout,
             },
           ],
-          { cancelable: false }
+          { cancelable: false },
         )
       }
     />
