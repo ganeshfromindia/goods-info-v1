@@ -107,7 +107,7 @@ const ProductsList = () => {
   const auth = useContext(AuthContext);
   const [downloadProgress, setDownloadProgress] = useState<any>();
   const [currentPageP, setCurrentPageP] = useState(0);
-  const [perPageP, setPerPageP] = useState(1);
+  const [perPageP, setPerPageP] = useState(10);
   const [totalRowsP, setTotalRowsP] = useState(0);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
   const [open, setOpen] = useState(false);
